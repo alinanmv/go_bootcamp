@@ -23,6 +23,15 @@ func main() {
 	}
 
 	userNote.Display()
+
+	err = userNote.Save()
+
+	if err != nil {
+		fmt.Println("saving failed")
+		return
+	}
+
+	fmt.Println("saving the note succeeded")
 }
 
 func noteInputs() (string, string, error) {
@@ -41,15 +50,15 @@ func noteInputs() (string, string, error) {
 
 func getUserInput(prompt string) (string, error) {
 	fmt.Print(prompt)
-	
-   reader := bufio.NewReader(os.Stdin)
 
-   text,err := reader.ReadString('\n')
-   if err != nil {
-   	return "", err
-   }
+	reader := bufio.NewReader(os.Stdin)
 
-   text = strings.TrimSuffix(text, "\n")
-   text = strings.TrimSuffix(text, "\r")
-   return text, err
+	text, err := reader.ReadString('\n')
+	if err != nil {
+		return "", err
+	}
+
+	text = strings.TrimSuffix(text, "\n")
+	text = strings.TrimSuffix(text, "\r")
+	return text, err
 }
