@@ -1,49 +1,55 @@
 package main
 
 import (
+	"bufio"
 	"fmt"
+	"os"
+	"strings"
+
+	"example/note/note"
 )
 
 func main() {
+	title, content, err := noteInputs()
+	if err != nil {
+		fmt.Println(err)
+		return
+	}
 
-	fmt.Println("EBT & Ratio calculator")
+	userNote, err := note.New(title, content)
+	if err != nil {
+		fmt.Println(err)
+		return
+	}
 
-	revenue := getUserInput("Revenue:")
-	expenses := getUserInput("Expenses:")
-	taxRate := getUserInput("Tax Rate:")
-
-	EBT := calculateEBT(revenue, expenses)
-	fmt.Println("EBT:", EBT)
-
-	profit := calculateProfit(EBT, taxRate)
-	fmt.Println("Profit:", profit)
-
-	ratio := calculateRatio(EBT, profit)
-	fmt.Println("Ratio:", ratio)
-
-	formattedProfit := fmt.Sprintf("Profit: %.1f\n", profit)
-	formattedRatio := fmt.Sprintln("Ratio:", ratio)
-
-	fmt.Print(formattedProfit)
-	fmt.Print(formattedRatio)
+	userNote.Display()
 }
 
-func getUserInput(info string) float64 {
-	var userInput float64
-	fmt.Print(info)
-	fmt.Scan(&userInput)
-	return userInput
+func noteInputs() (string, string, error) {
+	title, err := getUserInput("Note title: ")
+	if err != nil {
+		return "", "", err
+	}
+
+	content, err := getUserInput("Note content: ")
+	if err != nil {
+		return "", "", err
+	}
+
+	return title, content, nil
 }
 
-func calculateEBT(revenue, expenses float64) float64 {
-	EBT := revenue - expenses
-	return EBT
-}
-func calculateProfit(EBT, taxRate float64) float64 {
-	profit := EBT * (1 - taxRate/100)
-	return profit
-}
-func calculateRatio(EBT, profit float64) float64 {
-	ratio := EBT / profit
-	return ratio
+func getUserInput(prompt string) (string, error) {
+	fmt.Print(prompt)
+	
+   reader := bufio.NewReader(os.Stdin)
+
+   text,err := reader.ReadString('\n')
+   if err != nil {
+   	return "", err
+   }
+
+   text = strings.TrimSuffix(text, "\n")
+   text = strings.TrimSuffix(text, "\r")
+   return text, err
 }
