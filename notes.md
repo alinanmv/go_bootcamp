@@ -58,3 +58,9 @@ Go has only one looping keyword, `for`, but it covers all the usual loop forms:
   ```
 - `break` — exits the loop immediately, skipping everything after it in the loop body and any remaining iterations (similar to how `return` immediately exits a function).
 - `continue` — skips the rest of the current iteration and jumps straight to the next one (re-checks the condition / runs the post statement), without exiting the loop entirely. 
+
+## Struct vs Interface
+
+- **Struct** — what data an object holds (a noun: `Note`, `User`).
+- **Interface** — what an object can do (a verb: `saver`, `displayer`).
+- Interfaces let you write one function that works with different types.
